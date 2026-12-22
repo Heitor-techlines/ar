@@ -1,6 +1,6 @@
 {
   "name": "@worldlines/ar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ARKit and ARCore for Capacitor with a simple TypeScript API",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",

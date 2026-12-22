@@ -18,6 +18,17 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: cd android && ./gradlew build
+      - name: Build test APK
+        working-directory: example
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+          cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ar-test-apk
+          path: example/android/app/build/outputs/apk/debug/app-debug.apk
   ios:
     runs-on: macos-26
     steps:

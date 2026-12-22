@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; font-family: sans-serif; }
+  footer { position: fixed; bottom: 32px; left: 16px; right: 16px; }
+  p { background: #fff; padding: 8px; border-radius: 8px; }
+  button { font-size: 18px; padding: 12px; margin-right: 8px; }
+</style>
+<footer>
+  <p id="status">Toque em Iniciar.</p>
+  <button id="start">Iniciar</button><button id="stop">Parar</button>
+</footer>
+<script>
+  const AR = window.Capacitor.Plugins.AR;
+  const status = (text) => (document.getElementById('status').textContent = text);
+  const fail = (e) => status('Erro: ' + e.message);
+  let planes = 0;
+
+  AR.addListener('planeDetected', () => status('Superfícies: ' + ++planes + '. Toque em uma para colocar um cubo.'));
+
+  document.getElementById('start').onclick = async () => {
+    try {
+      const { supported } = await AR.isSupported();
+      if (!supported) return status('Este aparelho não suporta AR.');
+      planes = 0;
+      await AR.start({ planes: 'horizontal' });
+      status('Mova o celular devagar, apontando para o chão ou uma mesa.');
+    } catch (e) { fail(e); }
+  };
+
+  document.getElementById('stop').onclick = () => AR.stop().then(() => status('Parado.'), fail);
+
+  document.addEventListener('click', async (event) => {
+    if (event.target.closest('footer')) return;
+    try {
+      const { position } = await AR.hitTest({ x: event.clientX, y: event.clientY });
+      if (!position) return status('Nenhuma superfície nesse ponto.');
+      await AR.placeModel({ url: 'cube.glb', position });
+      status('Cubo colocado.');
+    } catch (e) { fail(e); }
+  });
+</script>

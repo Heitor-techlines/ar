@@ -5,7 +5,8 @@ ARKit and ARCore for Capacitor with a simple TypeScript API.
 | Method | iOS | Android |
 | --- | --- | --- |
 | `isSupported` | yes | yes |
-| `start`, `hitTest`, `placeModel`, `stop` | yes | not yet |
+| `start`, `hitTest`, `placeModel`, `stop` | yes | yes |
+| `planeDetected` event | yes | yes |
 
 ## Install
 
@@ -14,7 +15,9 @@ npm install @worldlines/ar
 npx cap sync
 ```
 
-iOS 16+. Add `NSCameraUsageDescription` to `Info.plist`.
+iOS 16+. Add `NSCameraUsageDescription` to `Info.plist`. Models are USDZ on iOS and GLB on Android.
+
+The `example/` folder is a test app. CI uploads its Android APK as `ar-test-apk`.
 
 ## Usage
 
@@ -70,7 +73,7 @@ Whether the device supports AR.
 start(options?: { planes?: PlaneDirection | undefined; } | undefined) => Promise<void>
 ```
 
-Opens the camera behind the WebView and starts plane detection. iOS only for now.
+Opens the camera behind the WebView and starts plane detection.
 
 | Param         | Type                                                                    |
 | ------------- | ----------------------------------------------------------------------- |
@@ -85,7 +88,7 @@ Opens the camera behind the WebView and starts plane detection. iOS only for now
 hitTest(options: { x: number; y: number; }) => Promise<{ position: Vector3 | null; }>
 ```
 
-Finds the real-world point under a screen point (CSS pixels). iOS only for now.
+Finds the real-world point under a screen point (CSS pixels).
 
 | Param         | Type                                   |
 | ------------- | -------------------------------------- |
@@ -102,8 +105,7 @@ Finds the real-world point under a screen point (CSS pixels). iOS only for now.
 placeModel(options: { url: string; position: Vector3; }) => Promise<void>
 ```
 
-Places a USDZ model. `url` is a `file://` URL or a path inside the web assets.
-iOS only for now.
+Places a model (USDZ on iOS, GLB on Android). `url` is a `file://` URL or a path inside the web assets.
 
 | Param         | Type                                                                    |
 | ------------- | ----------------------------------------------------------------------- |
@@ -118,7 +120,7 @@ iOS only for now.
 stop() => Promise<void>
 ```
 
-Stops the session and closes the camera. iOS only for now.
+Stops the session and closes the camera.
 
 --------------------
 

@@ -21,16 +21,16 @@ export interface Plane {
 export interface ARPlugin {
   /** Whether the device supports AR. */
   isSupported(): Promise<{ supported: boolean }>;
-  /** Opens the camera behind the WebView and starts plane detection. iOS only for now. */
+  /** Opens the camera behind the WebView and starts plane detection. */
   start(options?: { planes?: PlaneDirection }): Promise<void>;
-  /** Finds the real-world point under a screen point (CSS pixels). iOS only for now. */
+  /** Finds the real-world point under a screen point (CSS pixels). */
   hitTest(options: { x: number; y: number }): Promise<{ position: Vector3 | null }>;
   /**
-   * Places a USDZ model. `url` is a `file://` URL or a path inside the web assets.
-   * iOS only for now.
+   * Places a model (USDZ on iOS, GLB on Android). `url` is a `file://` URL or a path inside the web assets.
+   *
    */
   placeModel(options: { url: string; position: Vector3 }): Promise<void>;
-  /** Stops the session and closes the camera. iOS only for now. */
+  /** Stops the session and closes the camera. */
   stop(): Promise<void>;
   addListener(eventName: 'planeDetected', listenerFunc: (plane: Plane) => void): Promise<PluginListenerHandle>;
   removeAllListeners(): Promise<void>;
