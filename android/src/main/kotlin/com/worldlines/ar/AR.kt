@@ -10,6 +10,7 @@ import com.google.ar.core.Config
 import com.google.ar.core.Plane
 import com.google.ar.core.Pose
 import com.google.ar.core.TrackingState
+import io.github.sceneview.SceneView
 import io.github.sceneview.ar.ARSceneView
 import io.github.sceneview.ar.node.AnchorNode
 import io.github.sceneview.node.ModelNode
@@ -37,6 +38,8 @@ class AR(
             sharedActivity = activity,
             sharedLifecycle = activity.lifecycle,
             sessionConfiguration = { _, config ->
+                // ARCore's HDR estimate left models black on a real phone, so the lights stay fixed.
+                config.lightEstimationMode = Config.LightEstimationMode.DISABLED
                 config.planeFindingMode = when (planes) {
                     "vertical" -> Config.PlaneFindingMode.VERTICAL
                     "both" -> Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL
@@ -53,6 +56,8 @@ class AR(
                 }
             }
         )
+        // The AR view has no ambient light of its own; without it, faces turned from the main light are black.
+        sceneView.indirectLight = SceneView.createEnvironment(sceneView.environmentLoader).indirectLight
         view = sceneView
         webView.setBackgroundColor(Color.TRANSPARENT)
         parent.addView(
